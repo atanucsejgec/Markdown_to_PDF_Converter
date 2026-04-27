@@ -1,0 +1,288 @@
+/* ═══════════════════════════════════════════════════════
+   animations.css — All Keyframes & Transition Effects
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Spin (loading spinner) ── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Toast In/Out ── */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+/* ── Fade In ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Fade In Up ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Fade In Down ── */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Scale In ── */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Slide In Right (sidebar) ── */
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+/* ── Slide In Left ── */
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+/* ── Pulse ── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ── Bounce ── */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+
+/* ── Shake (error) ── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+/* ── Highlight flash ── */
+@keyframes highlightFlash {
+  0%   { background: var(--accent-light); }
+  100% { background: transparent; }
+}
+
+/* ── Progress indeterminate ── */
+@keyframes progressIndeterminate {
+  0%   { left: -40%; }
+  100% { left: 100%; }
+}
+
+/* ── Drop zone pulse ── */
+@keyframes dropPulse {
+  0%, 100% {
+    border-color: var(--accent);
+    background: rgba(37, 99, 235, 0.05);
+  }
+  50% {
+    border-color: var(--accent-hover);
+    background: rgba(37, 99, 235, 0.1);
+  }
+}
+
+/* ── Autosave dot blink ── */
+@keyframes statusBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* ── Panel accordion ── */
+@keyframes panelOpen {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+  }
+}
+
+@keyframes panelClose {
+  from {
+    opacity: 1;
+    max-height: 1000px;
+  }
+  to {
+    opacity: 0;
+    max-height: 0;
+  }
+}
+
+/* ── Applied Animation Classes ── */
+.animate-fade-in    { animation: fadeIn var(--transition-base) ease; }
+.animate-fade-up    { animation: fadeInUp var(--transition-base) ease; }
+.animate-fade-down  { animation: fadeInDown var(--transition-base) ease; }
+.animate-scale-in   { animation: scaleIn var(--transition-base) ease; }
+.animate-pulse      { animation: pulse 2s ease infinite; }
+.animate-bounce     { animation: bounce 0.6s ease; }
+.animate-shake      { animation: shake 0.4s ease; }
+
+/* ── Smooth panel body transitions ── */
+.panel-body {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height var(--transition-slow) ease,
+              opacity var(--transition-base) ease,
+              padding var(--transition-base) ease;
+}
+
+.panel-body.open {
+  max-height: 1200px;
+  opacity: 1;
+}
+
+/* ── Sidebar show/hide ── */
+.sidebar {
+  transition: transform var(--transition-base) ease,
+              width var(--transition-base) ease;
+}
+
+body.sidebar-hidden .sidebar {
+  transform: translateX(100%);
+}
+
+/* ── Toolbar buttons hover effect ── */
+.tool-btn {
+  transition: background var(--transition-fast),
+              color var(--transition-fast),
+              transform var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.tool-btn:active {
+  transform: scale(0.93);
+}
+
+/* ── Preview content fade-in on update ── */
+.preview-content {
+  animation: fadeIn 150ms ease;
+}
+
+/* ── Drop overlay ── */
+.drop-overlay {
+  animation: dropPulse 1.5s ease infinite;
+}
+
+/* ── Autosave status dot ── */
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.status-dot.saving {
+  animation: statusBlink 1s ease infinite;
+  background: var(--warning);
+}
+
+.status-dot.error {
+  background: var(--error);
+}
+
+/* ── Loading bar shimmer ── */
+.loading-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.15),
+    transparent
+  );
+  animation: progressIndeterminate 1.2s ease infinite;
+}
+
+/* ── Chevron rotation for accordion ── */
+.panel-header .chevron {
+  transition: transform var(--transition-base) ease;
+}
+
+.panel-header.active .chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Find match highlight ── */
+.find-match {
+  background: var(--warning-light);
+  border-radius: 2px;
+}
+
+.find-match.current {
+  background: var(--warning);
+  color: #000;
+}
+
+/* ── Smooth color transitions on themed elements ── */
+.navbar,
+.editor-toolbar,
+.sidebar,
+.status-bar,
+.pane,
+.panel-header,
+.panel-body {
+  transition: background var(--transition-base),
+              border-color var(--transition-base),
+              color var(--transition-base);
+}

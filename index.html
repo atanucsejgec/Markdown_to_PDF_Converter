@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Markdown to PDF Converter</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/theme.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+  <link rel="stylesheet" href="styles/sidebar.css" />
+  <link rel="stylesheet" href="styles/editor.css" />
+
+  <!-- Prism.js syntax highlighting theme -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+    id="prismThemeLink"
+  />
+
+  <!-- KaTeX math rendering -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+  />
+</head>
+<body class="theme-light">
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--                 TOP NAVBAR                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-left">
+      <div class="app-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="3" width="20" height="18" rx="3" fill="var(--accent)"/>
+          <path d="M6 8h12M6 12h8M6 16h10" stroke="#fff"
+                stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="app-name">MD<span>2</span>PDF</span>
+      </div>
+    </div>
+
+    <div class="navbar-center">
+      <div class="view-toggle" id="viewToggle">
+        <button class="view-btn active" data-view="split" title="Split View">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="3" width="9" height="18" rx="2"
+                  stroke="currentColor" stroke-width="2"/>
+            <rect x="13" y="3" width="9" height="18" rx="2"
+                  stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+        <button class="view-btn" data-view="editor" title="Editor Only">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="3" width="20" height="18" rx="2"
+                  stroke="currentColor" stroke-width="2"/>
+            <path d="M7 8h10M7 12h7M7 16h8"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="view-btn" data-view="preview" title="Preview Only">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="3" width="20" height="18" rx="2"
+                  stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="3"
+                    stroke="currentColor" stroke-width="2"/>
+            <path d="M2 12s3-6 10-6 10 6 10 6-3 6-10 6-10-6-10-6z"
+                  stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <div class="status-info" id="statusInfo">
+        <span id="wordCount">0 words</span>
+        <span class="divider">·</span>
+        <span id="charCount">0 chars</span>
+        <span class="divider">·</span>
+        <span id="readTime">0 min read</span>
+      </div>
+      <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="sidebarToggleBtn" title="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="15" y1="3" x2="15" y2="21"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--              EDITOR TOOLBAR                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="editor-toolbar" id="editorToolbar">
+    <div class="toolbar-group">
+      <button class="tool-btn" data-action="bold"
+              title="Bold (Ctrl+B)"><strong>B</strong></button>
+      <button class="tool-btn" data-action="italic"
+              title="Italic (Ctrl+I)"><em>I</em></button>
+      <button class="tool-btn" data-action="strikethrough"
+              title="Strikethrough"><s>S</s></button>
+      <button class="tool-btn" data-action="underline"
+              title="Underline"><u>U</u></button>
+      <button class="tool-btn" data-action="highlight"
+              title="Highlight">H</button>
+    </div>
+    <div class="toolbar-sep"></div>
+    <div class="toolbar-group">
+      <button class="tool-btn" data-action="h1" title="Heading 1">H1</button>
+      <button class="tool-btn" data-action="h2" title="Heading 2">H2</button>
+      <button class="tool-btn" data-action="h3" title="Heading 3">H3</button>
+    </div>
+    <div class="toolbar-sep"></div>
+    <div class="toolbar-group">
+      <button class="tool-btn" data-action="ul"  title="Unordered List">• List</button>
+      <button class="tool-btn" data-action="ol"  title="Ordered List">1. List</button>
+      <button class="tool-btn" data-action="task" title="Task List">☑ Task</button>
+      <button class="tool-btn" data-action="blockquote" title="Blockquote">❝</button>
+    </div>
+    <div class="toolbar-sep"></div>
+    <div class="toolbar-group">
+      <button class="tool-btn" data-action="inlineCode"
+              title="Inline Code">`code`</button>
+      <button class="tool-btn" data-action="codeBlock"
+              title="Code Block">```</button>
+      <button class="tool-btn" data-action="math"
+              title="Math (KaTeX)">∑</button>
+    </div>
+    <div class="toolbar-sep"></div>
+    <div class="toolbar-group">
+      <button class="tool-btn" data-action="link"  title="Link (Ctrl+K)">🔗</button>
+      <button class="tool-btn" data-action="image" title="Image">🖼</button>
+      <button class="tool-btn" data-action="table" title="Table">⊞</button>
+      <button class="tool-btn" data-action="hr"    title="Horizontal Rule">—</button>
+    </div>
+    <div class="toolbar-sep"></div>
+    <div class="toolbar-group">
+      <button class="tool-btn" data-action="undo"
+              title="Undo (Ctrl+Z)">↩</button>
+      <button class="tool-btn" data-action="redo"
+              title="Redo (Ctrl+Y)">↪</button>
+    </div>
+    <div class="toolbar-sep"></div>
+    <div class="toolbar-group">
+      <button class="tool-btn" data-action="findReplace"
+              title="Find & Replace (Ctrl+H)">⌕</button>
+      <button class="tool-btn" data-action="toc"
+              title="Insert TOC">TOC</button>
+      <button class="tool-btn" data-action="fullscreen"
+              title="Fullscreen (F11)">⛶</button>
+    </div>
+    <div class="toolbar-right">
+      <button class="tool-btn upload-btn" id="uploadMdBtn"
+              title="Upload .md File">↑ Upload .md</button>
+      <input type="file" id="mdFileInput"
+             accept=".md,.markdown,.txt" style="display:none"/>
+      <button class="tool-btn export-quick-btn" id="quickExportBtn"
+              title="Quick Export PDF">↓ Export PDF</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--            FIND & REPLACE BAR              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="find-replace-bar" id="findReplaceBar">
+    <div class="fr-group">
+      <input type="text" id="findInput" placeholder="Find..."/>
+      <span id="findCount" class="fr-count">0/0</span>
+      <button class="fr-btn" id="findPrevBtn" title="Previous">↑</button>
+      <button class="fr-btn" id="findNextBtn" title="Next">↓</button>
+    </div>
+    <div class="fr-group">
+      <input type="text" id="replaceInput" placeholder="Replace..."/>
+      <button class="fr-btn" id="replaceOneBtn">Replace</button>
+      <button class="fr-btn" id="replaceAllBtn">All</button>
+    </div>
+    <div class="fr-options">
+      <label><input type="checkbox" id="frCaseSensitive"/> Case</label>
+      <label><input type="checkbox" id="frWholeWord"/> Word</label>
+      <label><input type="checkbox" id="frRegex"/> Regex</label>
+    </div>
+    <button class="fr-close" id="findReplaceClose">✕</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--              MAIN WORKSPACE                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <main class="workspace" id="workspace">
+
+    <!-- EDITOR PANE -->
+    <section class="pane editor-pane" id="editorPane">
+      <div class="pane-header">
+        <span class="pane-label">✏ Editor</span>
+        <div class="pane-actions">
+          <span class="cursor-pos" id="cursorPos">Ln 1, Col 1</span>
+          <button class="pane-btn" id="clearEditorBtn">Clear</button>
+        </div>
+      </div>
+      <div class="editor-wrapper" id="editorWrapper">
+        <div class="line-numbers" id="lineNumbers">
+          <span>1</span>
+        </div>
+        <textarea
+          id="mdEditor"
+          class="md-editor"
+          placeholder="Type or paste Markdown here, or drag & drop a .md file..."
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+        ></textarea>
+      </div>
+      <div class="drop-overlay" id="dropOverlay">
+        <div class="drop-message">
+          <p>⬇ Drop your .md file here</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESIZER -->
+    <div class="pane-resizer" id="paneResizer"></div>
+
+    <!-- PREVIEW PANE -->
+    <section class="pane preview-pane" id="previewPane">
+      <div class="pane-header">
+        <span class="pane-label">👁 Preview</span>
+        <div class="pane-actions">
+          <label class="sync-scroll-label">
+            <input type="checkbox" id="syncScrollToggle" checked/>
+            Sync Scroll
+          </label>
+        </div>
+      </div>
+      <div class="preview-wrapper" id="previewWrapper">
+        <div class="toc-container" id="tocContainer" style="display:none"></div>
+        <div class="preview-content" id="previewContent">
+          <div class="empty-preview">
+            <p>Your preview will appear here</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--                  SIDEBAR                   -->
+  <!-- ═══════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+
+      <!-- APPEARANCE -->
+      <div class="panel">
+        <button class="panel-header" data-panel="appearance">
+          <span>🎨 Appearance</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="panel-body open" id="bodyAppearance">
+
+          <div class="field-group">
+            <label class="field-label">Font Family</label>
+            <select class="field-select" id="fontFamily">
+              <option value="'Times New Roman', Times, serif">Times New Roman</option>
+              <option value="Arial, Helvetica, sans-serif">Arial</option>
+              <option value="Georgia, serif">Georgia</option>
+              <option value="'Courier New', monospace">Courier New</option>
+              <option value="'Open Sans', sans-serif">Open Sans</option>
+              <option value="'Lato', sans-serif">Lato</option>
+              <option value="Verdana, sans-serif">Verdana</option>
+              <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">BG Color</label>
+              <div class="color-input-wrap">
+                <input type="color" class="field-color"
+                       id="bgColor" value="#ffffff"/>
+                <span class="color-hex" id="bgColorHex">#ffffff</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Text Color</label>
+              <div class="color-input-wrap">
+                <input type="color" class="field-color"
+                       id="textColor" value="#1a1a1a"/>
+                <span class="color-hex" id="textColorHex">#1a1a1a</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Heading Color</label>
+              <div class="color-input-wrap">
+                <input type="color" class="field-color"
+                       id="headingColor" value="#111111"/>
+                <span class="color-hex" id="headingColorHex">#111111</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Link Color</label>
+              <div class="color-input-wrap">
+                <input type="color" class="field-color"
+                       id="linkColor" value="#2563eb"/>
+                <span class="color-hex" id="linkColorHex">#2563eb</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Accent Color</label>
+              <div class="color-input-wrap">
+                <input type="color" class="field-color"
+                       id="accentColor" value="#2563eb"/>
+                <span class="color-hex" id="accentColorHex">#2563eb</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Highlight</label>
+              <div class="color-input-wrap">
+                <input type="color" class="field-color"
+                       id="highlightColor" value="#fef08a"/>
+                <span class="color-hex" id="highlightColorHex">#fef08a</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Code Theme</label>
+            <select class="field-select" id="codeTheme">
+              <option value="prism-tomorrow">Dark (Tomorrow)</option>
+              <option value="prism">Light (Default)</option>
+              <option value="prism-okaidia">Okaidia</option>
+              <option value="prism-solarizedlight">Solarized Light</option>
+              <option value="prism-dracula">Dracula</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Color Presets</label>
+            <div class="color-presets" id="colorPresets">
+              <button class="preset-btn" data-preset="default"
+                title="Default White"
+                style="background:#fff;border:1px solid #ccc"></button>
+              <button class="preset-btn" data-preset="cream"
+                title="Cream"
+                style="background:#fdf6e3"></button>
+              <button class="preset-btn" data-preset="dark"
+                title="Dark"
+                style="background:#1e1e1e"></button>
+              <button class="preset-btn" data-preset="blue"
+                title="Blue"
+                style="background:#eff6ff"></button>
+              <button class="preset-btn" data-preset="green"
+                title="Green"
+                style="background:#f0fdf4"></button>
+              <button class="preset-btn" data-preset="purple"
+                title="Purple"
+                style="background:#faf5ff"></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TYPOGRAPHY -->
+      <div class="panel">
+        <button class="panel-header" data-panel="typography">
+          <span>✏️ Typography</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="panel-body" id="bodyTypography">
+
+          <div class="field-group">
+            <label class="field-label">Size Mode</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="sizeMode"
+                       value="uniform" checked/> Uniform
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="sizeMode"
+                       value="scaled"/> Scaled
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="sizeMode"
+                       value="custom"/> Custom
+              </label>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Base Size (pt)</label>
+              <input type="number" class="field-input"
+                     id="baseSize" value="10" min="6" max="72" step="0.5"/>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Line Height</label>
+              <input type="number" class="field-input"
+                     id="lineHeight" value="1.6" min="1" max="3" step="0.1"/>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Letter Spacing</label>
+              <input type="number" class="field-input"
+                     id="letterSpacing" value="0" min="-0.1" max="0.5" step="0.01"/>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Word Spacing</label>
+              <input type="number" class="field-input"
+                     id="wordSpacing" value="0" min="-0.1" max="1" step="0.05"/>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Para Spacing</label>
+              <input type="number" class="field-input"
+                     id="paraSpacing" value="1" min="0" max="5" step="0.1"/>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Heading Scale</label>
+              <select class="field-select" id="headingScale">
+                <option value="1.125">Minor 2nd</option>
+                <option value="1.25" selected>Major 3rd</option>
+                <option value="1.333">Perfect 4th</option>
+                <option value="1.5">Perfect 5th</option>
+                <option value="2.0">Octave</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Font Weight</label>
+              <select class="field-select" id="fontWeight">
+                <option value="300">Light</option>
+                <option value="400" selected>Regular</option>
+                <option value="500">Medium</option>
+                <option value="600">Semi Bold</option>
+                <option value="700">Bold</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Text Align</label>
+              <select class="field-select" id="textAlign">
+                <option value="left" selected>Left</option>
+                <option value="center">Center</option>
+                <option value="right">Right</option>
+                <option value="justify">Justify</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="custom-sizes" id="customSizes" style="display:none">
+            <label class="field-label">Custom Heading Sizes (pt)</label>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label-sm">H1</label>
+                <input type="number" class="field-input"
+                       id="h1Size" value="24" min="8" max="72"/>
+              </div>
+              <div class="field-group">
+                <label class="field-label-sm">H2</label>
+                <input type="number" class="field-input"
+                       id="h2Size" value="20" min="8" max="72"/>
+              </div>
+              <div class="field-group">
+                <label class="field-label-sm">H3</label>
+                <input type="number" class="field-input"
+                       id="h3Size" value="16" min="8" max="72"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="firstLineIndent"/>
+              <span>First Line Indent</span>
+            </label>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PAGE SETUP -->
+      <div class="panel">
+        <button class="panel-header" data-panel="page">
+          <span>📐 Page Setup</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="panel-body" id="bodyPage">
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Paper Size</label>
+              <select class="field-select" id="paperSize">
+                <option value="a4" selected>A4</option>
+                <option value="a3">A3</option>
+                <option value="a5">A5</option>
+                <option value="letter">Letter</option>
+                <option value="legal">Legal</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Orientation</label>
+              <select class="field-select" id="orientation">
+                <option value="portrait" selected>Portrait</option>
+                <option value="landscape">Landscape</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="custom-paper" id="customPaper" style="display:none">
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label">Width (mm)</label>
+                <input type="number" class="field-input"
+                       id="customWidth" value="210"/>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Height (mm)</label>
+                <input type="number" class="field-input"
+                       id="customHeight" value="297"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Columns</label>
+              <select class="field-select" id="columns">
+                <option value="1" selected>1 Column</option>
+                <option value="2">2 Columns</option>
+                <option value="3">3 Columns</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Column Gap (cm)</label>
+              <input type="number" class="field-input"
+                     id="columnGap" value="0.5" min="0.1" max="3" step="0.1"/>
+            </div>
+          </div>
+
+          <label class="field-label">Margins (cm)</label>
+          <div class="margin-grid">
+            <div></div>
+            <div class="field-group">
+              <label class="field-label-sm">Top</label>
+              <input type="number" class="field-input margin-input"
+                     id="marginTop" value="1" min="0" max="10" step="0.1"/>
+            </div>
+            <div></div>
+            <div class="field-group">
+              <label class="field-label-sm">Left</label>
+              <input type="number" class="field-input margin-input"
+                     id="marginLeft" value="1" min="0" max="10" step="0.1"/>
+            </div>
+            <div class="margin-center">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+                   stroke="var(--border)" stroke-width="1.5">
+                <rect x="4" y="4" width="16" height="16" rx="1"/>
+              </svg>
+            </div>
+            <div class="field-group">
+              <label class="field-label-sm">Right</label>
+              <input type="number" class="field-input margin-input"
+                     id="marginRight" value="1" min="0" max="10" step="0.1"/>
+            </div>
+            <div></div>
+            <div class="field-group">
+              <label class="field-label-sm">Bottom</label>
+              <input type="number" class="field-input margin-input"
+                     id="marginBottom" value="1" min="0" max="10" step="0.1"/>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Page Numbers</label>
+            <select class="field-select" id="pageNumbers">
+              <option value="none" selected>None</option>
+              <option value="bottom-center">Bottom Center</option>
+              <option value="bottom-right">Bottom Right</option>
+              <option value="bottom-left">Bottom Left</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Header Text</label>
+            <input type="text" class="field-input"
+                   id="headerText" placeholder="Optional header..."/>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Footer Text</label>
+            <input type="text" class="field-input"
+                   id="footerText" placeholder="Optional footer..."/>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Watermark Text</label>
+            <input type="text" class="field-input"
+                   id="watermarkText" placeholder="e.g. DRAFT"/>
+          </div>
+
+          <div class="field-group" id="watermarkOpacityGroup" style="display:none">
+            <label class="field-label">
+              Opacity: <span id="watermarkOpacityVal">0.1</span>
+            </label>
+            <input type="range" class="field-range"
+                   id="watermarkOpacity" value="0.1"
+                   min="0.05" max="0.5" step="0.05"/>
+          </div>
+
+          <div class="field-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="pageBorder"/>
+              <span>Page Border</span>
+            </label>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- EXPORT -->
+      <div class="panel">
+        <button class="panel-header" data-panel="export">
+          <span>📄 Export</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="panel-body" id="bodyExport">
+
+          <div class="field-group">
+            <label class="field-label">Filename</label>
+            <input type="text" class="field-input"
+                   id="filename" value="document"/>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Compression</label>
+            <select class="field-select" id="compression">
+              <option value="low">Low — best quality</option>
+              <option value="medium" selected>Medium — balanced</option>
+              <option value="high">High — smaller file</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">PDF Title</label>
+            <input type="text" class="field-input"
+                   id="pdfTitle" placeholder="Document title..."/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">PDF Author</label>
+            <input type="text" class="field-input"
+                   id="pdfAuthor" placeholder="Author name..."/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">PDF Subject</label>
+            <input type="text" class="field-input"
+                   id="pdfSubject" placeholder="Subject..."/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Keywords</label>
+            <input type="text" class="field-input"
+                   id="pdfKeywords" placeholder="keyword1, keyword2..."/>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-label">
+              <input type="checkbox" id="removeExtraSpaces"/>
+              <span>Remove Extra Spaces</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="removeExtraLines"/>
+              <span>Remove Extra Blank Lines</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="includeTOC"/>
+              <span>Include Table of Contents</span>
+            </label>
+          </div>
+
+          <div class="export-buttons">
+            <button class="export-btn primary" id="exportPdfBtn">
+              ↓ Export PDF
+            </button>
+            <button class="export-btn secondary" id="exportHtmlBtn">
+              &lt;/&gt; Export HTML
+            </button>
+            <button class="export-btn secondary" id="copyHtmlBtn">
+              ⎘ Copy HTML
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SESSIONS -->
+      <div class="panel">
+        <button class="panel-header" data-panel="save">
+          <span>💾 Sessions</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="panel-body" id="bodySave">
+
+          <div class="autosave-status">
+            <span class="status-dot"></span>
+            <span id="autoSaveText">Auto-save enabled</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Document Slots</label>
+            <div class="doc-slots" id="docSlots">
+              <button class="slot-btn active" data-slot="0">Doc 1</button>
+              <button class="slot-btn" data-slot="1">Doc 2</button>
+              <button class="slot-btn" data-slot="2">Doc 3</button>
+              <button class="slot-btn" data-slot="3">Doc 4</button>
+              <button class="slot-btn" data-slot="4">Doc 5</button>
+            </div>
+          </div>
+
+          <div class="session-buttons">
+            <button class="session-btn" id="saveSessionBtn">💾 Save to Slot</button>
+            <button class="session-btn" id="loadSessionBtn">📂 Load from Slot</button>
+            <button class="session-btn" id="clearSlotBtn">🗑 Clear Slot</button>
+          </div>
+
+          <div class="field-group" style="margin-top:12px">
+            <label class="field-label">Settings Profile</label>
+            <div class="session-buttons">
+              <button class="session-btn" id="exportSettingsBtn">
+                ⬇ Export Settings
+              </button>
+              <button class="session-btn" id="importSettingsBtn">
+                ⬆ Import Settings
+              </button>
+              <input type="file" id="settingsFileInput"
+                     accept=".json" style="display:none"/>
+              <button class="session-btn danger" id="resetSettingsBtn">
+                🔄 Reset Defaults
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <div class="sidebar-resizer" id="sidebarResizer"></div>
+  </aside>
+
+  <!-- STATUS BAR -->
+  <footer class="status-bar" id="statusBar">
+    <div class="status-left">
+      <span id="docSlotIndicator">Slot 1</span>
+      <span class="divider">·</span>
+      <span id="markdownMode">Markdown</span>
+    </div>
+    <div class="status-right">
+      <span id="autoSaveIndicator">💾 Saved</span>
+      <span class="divider">·</span>
+      <span id="appVersion">v1.0.0</span>
+    </div>
+  </footer>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- LOADING OVERLAY -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p id="loadingText">Generating PDF...</p>
+      <div class="loading-progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CDN LIBRARIES — load before app scripts     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- APP SCRIPTS — strict dependency order       -->
+  <!-- ═══════════════════════════════════════════ -->
+  <script src="scripts/utils.js"></script>
+  <script src="scripts/markdown-parser.js"></script>
+  <script src="scripts/history-manager.js"></script>
+  <script src="scripts/storage-manager.js"></script>
+  <script src="scripts/theme-manager.js"></script>
+  <script src="scripts/settings-manager.js"></script>
+  <script src="scripts/editor-manager.js"></script>
+  <script src="scripts/preview-manager.js"></script>
+  <script src="scripts/file-handler.js"></script>
+  <script src="scripts/pdf-generator.js"></script>
+  <script src="scripts/app.js"></script>
+
+</body>
+</html>

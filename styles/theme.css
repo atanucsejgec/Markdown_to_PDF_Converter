@@ -1,0 +1,232 @@
+/* ═══════════════════════════════════════════════════════
+   theme.css — CSS Variables, Tokens & Theme Definitions
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Light Theme (default) ── */
+:root,
+.theme-light {
+  /* Core Colors */
+  --bg-primary:        #ffffff;
+  --bg-secondary:      #f8fafc;
+  --bg-tertiary:       #f1f5f9;
+  --bg-hover:          #e2e8f0;
+  --bg-active:         #dbeafe;
+
+  /* Text Colors */
+  --text-primary:      #1e293b;
+  --text-secondary:    #64748b;
+  --text-muted:        #94a3b8;
+  --text-inverse:      #ffffff;
+
+  /* Border Colors */
+  --border:            #e2e8f0;
+  --border-strong:     #cbd5e1;
+  --border-focus:      #3b82f6;
+
+  /* Accent / Brand */
+  --accent:            #2563eb;
+  --accent-hover:      #1d4ed8;
+  --accent-light:      #dbeafe;
+  --accent-text:       #ffffff;
+
+  /* Status Colors */
+  --success:           #22c55e;
+  --success-light:     #dcfce7;
+  --warning:           #f59e0b;
+  --warning-light:     #fef3c7;
+  --error:             #ef4444;
+  --error-light:       #fee2e2;
+  --info:              #3b82f6;
+  --info-light:        #dbeafe;
+
+  /* Editor Specific */
+  --editor-bg:         #ffffff;
+  --editor-text:       #1e293b;
+  --editor-gutter:     #f8fafc;
+  --editor-gutter-text:#94a3b8;
+  --editor-line-hover: #f8fafc;
+  --editor-selection:  #bfdbfe;
+  --editor-caret:      #1e293b;
+
+  /* Preview Specific */
+  --preview-bg:        #ffffff;
+  --preview-text:      #1a1a1a;
+  --preview-heading:   #111111;
+  --preview-link:      #2563eb;
+  --preview-code-bg:   #f1f5f9;
+  --preview-code-text: #0f172a;
+  --preview-quote-bg:  #f8fafc;
+  --preview-quote-bar: #3b82f6;
+  --preview-hr:        #e2e8f0;
+  --preview-table-hd:  #f1f5f9;
+  --preview-table-row: #f8fafc;
+  --highlight-color:   #fef08a;
+
+  /* UI Components */
+  --sidebar-bg:        #f8fafc;
+  --sidebar-width:     300px;
+  --navbar-bg:         #ffffff;
+  --navbar-height:     52px;
+  --toolbar-bg:        #f8fafc;
+  --toolbar-height:    42px;
+  --statusbar-bg:      #f1f5f9;
+  --statusbar-height:  28px;
+  --panel-header-bg:   #f1f5f9;
+  --panel-body-bg:     #ffffff;
+
+  /* Shadows */
+  --shadow-sm:         0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md:         0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg:         0 10px 15px rgba(0,0,0,0.1);
+  --shadow-xl:         0 20px 25px rgba(0,0,0,0.1);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* Border Radius */
+  --radius-sm:         4px;
+  --radius-md:         8px;
+  --radius-lg:         12px;
+  --radius-xl:         16px;
+  --radius-full:       9999px;
+
+  /* Typography */
+  --font-ui:           -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                       Roboto, sans-serif;
+  --font-mono:         'Fira Code', 'Cascadia Code', 'Source Code Pro',
+                       Consolas, monospace;
+  --font-size-xs:      11px;
+  --font-size-sm:      12px;
+  --font-size-base:    13px;
+  --font-size-md:      14px;
+  --font-size-lg:      16px;
+
+  /* Z-index layers */
+  --z-base:            1;
+  --z-dropdown:        100;
+  --z-sidebar:         200;
+  --z-overlay:         300;
+  --z-modal:           400;
+  --z-toast:           500;
+  --z-loading:         600;
+}
+
+/* ── Dark Theme ── */
+.theme-dark {
+  --bg-primary:        #0f172a;
+  --bg-secondary:      #1e293b;
+  --bg-tertiary:       #334155;
+  --bg-hover:          #475569;
+  --bg-active:         #1e3a5f;
+
+  --text-primary:      #f1f5f9;
+  --text-secondary:    #94a3b8;
+  --text-muted:        #64748b;
+  --text-inverse:      #0f172a;
+
+  --border:            #334155;
+  --border-strong:     #475569;
+  --border-focus:      #60a5fa;
+
+  --accent:            #3b82f6;
+  --accent-hover:      #60a5fa;
+  --accent-light:      #1e3a5f;
+  --accent-text:       #ffffff;
+
+  --success:           #4ade80;
+  --success-light:     #14532d;
+  --warning:           #fbbf24;
+  --warning-light:     #78350f;
+  --error:             #f87171;
+  --error-light:       #7f1d1d;
+  --info:              #60a5fa;
+  --info-light:        #1e3a5f;
+
+  --editor-bg:         #0f172a;
+  --editor-text:       #f1f5f9;
+  --editor-gutter:     #1e293b;
+  --editor-gutter-text:#475569;
+  --editor-line-hover: #1e293b;
+  --editor-selection:  #1e3a5f;
+  --editor-caret:      #f1f5f9;
+
+  --preview-bg:        #1e293b;
+  --preview-text:      #e2e8f0;
+  --preview-heading:   #f1f5f9;
+  --preview-link:      #60a5fa;
+  --preview-code-bg:   #0f172a;
+  --preview-code-text: #e2e8f0;
+  --preview-quote-bg:  #0f172a;
+  --preview-quote-bar: #3b82f6;
+  --preview-hr:        #334155;
+  --preview-table-hd:  #334155;
+  --preview-table-row: #1e293b;
+  --highlight-color:   #713f12;
+
+  --sidebar-bg:        #1e293b;
+  --navbar-bg:         #0f172a;
+  --toolbar-bg:        #1e293b;
+  --statusbar-bg:      #0f172a;
+  --panel-header-bg:   #334155;
+  --panel-body-bg:     #1e293b;
+
+  --shadow-sm:         0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:         0 4px 6px rgba(0,0,0,0.4);
+  --shadow-lg:         0 10px 15px rgba(0,0,0,0.5);
+  --shadow-xl:         0 20px 25px rgba(0,0,0,0.6);
+}
+
+/* ── Global Resets ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background var(--transition-base),
+              color var(--transition-base);
+}
+
+/* ── Scrollbar Styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ── Focus Outline ── */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--accent-light);
+  color: var(--text-primary);
+}
