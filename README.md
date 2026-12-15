@@ -9,6 +9,7 @@
 [![Marked](https://img.shields.io/badge/marked-000000?style=for-the-badge)](https://marked.js.org/)
 [![jsPDF](https://img.shields.io/badge/jsPDF-111111?style=for-the-badge)](https://github.com/parallax/jsPDF)
 [![KaTeX](https://img.shields.io/badge/KaTeX-329698?style=for-the-badge)](https://katex.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 **Markdown → PDF: a full in-browser Markdown editor with a live preview that exports a styled, paginated PDF — document metadata, watermark, header & footer, themes. 100% client-side, nothing uploaded.**
 
@@ -155,6 +156,12 @@ Either — pick it in the export settings.
 [![Contributors](https://contrib.rocks/image?repo=atanucsejgec/Markdown_to_PDF_Converter)](https://github.com/atanucsejgec/Markdown_to_PDF_Converter/graphs/contributors)
 
 </div>
+
+---
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).
 
 ---
 
